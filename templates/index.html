@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alzheimer Prediction System</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #1e3a8a;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #475569;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px 25px;
+        }
+
+        .field-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 3px;
+        }
+
+        small {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        input[type="number"] {
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 5px rgba(37,99,235,0.5);
+        }
+
+        .btn-area {
+            grid-column: span 3;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f1f5f9;
+            border-left: 6px solid #2563eb;
+            border-radius: 10px;
+        }
+
+        .result-box h3 {
+            margin: 8px 0;
+            color: #1e293b;
+        }
+
+        .high {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .low {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        @media (max-width: 900px) {
+            form {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    Alzheimer Disease Prediction System
+</div>
+
+<div class="container">
+    <p class="subtitle">AI-powered clinical decision support tool</p>
+
+    <form method="POST">
+        {% for feature in feature_names %}
+        <div class="field-box">
+            <label>{{ feature }}</label>
+            <small>{{ feature_info.get(feature, "Enter numeric value") }}</small>
+            <input type="number" step="any" name="{{ feature }}" required>
+        </div>
+        {% endfor %}
+
+        <div class="btn-area">
+            <button type="submit">Predict Risk</button>
+        </div>
+    </form>
+
+    {% if prediction %}
+    <div class="result-box">
+        <h3 class="{% if 'No' in prediction %}low{% else %}high{% endif %}">
+            Prediction: {{ prediction }}
+        </h3>
+        <h3>Risk Probability: {{ probability }}%</h3>
+        <h3>Recommendation: {{ recommendation }}</h3>
+    </div>
+    {% endif %}
+</div>
+
+<footer>
+    Machine Learning based Healthcare Analytics Project
+</footer>
+
+</body>
+</html>
